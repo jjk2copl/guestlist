@@ -1,0 +1,212 @@
+/* 모든 값은 globals.css 의 토큰을 쓴다 */
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 64px 20px 80px;
+}
+
+/* 색종이 점 (장식) */
+.confetti span {
+  position: absolute;
+  border-radius: 50%;
+}
+.confetti span:nth-child(1) { top: 72px; left: 12%; width: 14px; height: 14px; background: var(--color-primary); }
+.confetti span:nth-child(2) { top: 180px; right: 14%; width: 18px; height: 18px; background: var(--color-accent); }
+.confetti span:nth-child(3) { top: 420px; left: 8%; width: 10px; height: 10px; background: var(--color-accent-2); }
+.confetti span:nth-child(4) { top: 640px; right: 9%; width: 12px; height: 12px; background: var(--color-primary); }
+.confetti span:nth-child(5) { top: 900px; left: 15%; width: 16px; height: 16px; background: var(--color-accent); }
+.confetti span:nth-child(6) { top: 60px; right: 26%; width: 22px; height: 8px; border-radius: 4px; background: var(--color-accent-2); transform: rotate(-24deg); }
+.confetti span:nth-child(7) { top: 300px; left: 20%; width: 20px; height: 8px; border-radius: 4px; background: var(--color-primary); transform: rotate(32deg); }
+
+.main {
+  position: relative;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* 머리 */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.mic {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: var(--shadow-button), inset -6px -6px 0 rgba(0, 0, 0, 0.12);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.titleGold {
+  color: var(--color-primary);
+}
+.lead {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--color-text-soft);
+}
+
+/* 카드 (쓰기 칸 · 글) */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 쓰기 칸 */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.count {
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
+}
+.input {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-input);
+  border: 2px solid var(--color-input-line);
+  background: var(--color-input-bg);
+  color: var(--color-text);
+  font-size: var(--text-body);
+}
+.input::placeholder {
+  color: var(--color-text-soft);
+  opacity: 0.7;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--ring-focus);
+}
+.textarea {
+  height: auto;
+  padding: 12px var(--space-3);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.button {
+  height: 56px;
+  margin-bottom: 5px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-primary-ink);
+  font-size: 1.125rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-button);
+  transition: transform var(--motion-fast), box-shadow var(--motion-fast);
+}
+.button:active {
+  transform: translateY(4px);
+  box-shadow: var(--shadow-button-press);
+}
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-button), var(--ring-focus);
+}
+
+/* 목록 */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.listTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.badge {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-primary-ink);
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.post {
+  padding: 20px var(--space-4);
+  gap: var(--space-2);
+  animation: pop var(--motion-pop) both;
+}
+.postHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.name {
+  font-size: var(--text-name);
+  font-weight: 800;
+  color: var(--color-accent);
+}
+.time {
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
+}
+.message {
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@keyframes pop {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
