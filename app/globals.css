@@ -1,19 +1,22 @@
-/* 디자인 토큰 — DESIGN.md 와 같은 값. 바꿀 땐 두 곳을 함께 바꾼다. */
+/* 디자인 토큰 — DESIGN.md (v2: 그림 그대로, 밝은 배경) 와 같은 값. 바꿀 땐 두 곳을 함께 바꾼다. */
 :root {
   /* 1. 색 */
-  --color-bg: #14103a;
-  --color-surface: #221b5c;
-  --color-surface-edge: #0b0826;
-  --color-text: #ffffff;
-  --color-text-soft: #b9b3e6;
-  --color-primary: #ffc83d;
-  --color-primary-ink: #14103a;
-  --color-primary-deep: #d99a00;
-  --color-accent: #ff4d8d;
-  --color-accent-2: #3ddcff;
-  --color-error: #ff6b6b;
-  --color-input-bg: #0f0b2e;
-  --color-input-line: #3a3180;
+  --color-bg: #dcdce1;
+  --color-surface: #ffffff;
+  --color-surface-edge: #cfcbdd;
+  --color-text: #1e1530;
+  --color-text-soft: #5b5370;
+  --color-primary: #7b2cbf;
+  --color-primary-deep: #5a1f8f;
+  --color-accent: #d11a87;
+  --color-accent-deep: #9c1264;
+  --color-on-accent: #ffffff;
+  --color-lime: #7cc63a;
+  --color-gold: #ffc23a;
+  --color-chrome: #c9cdd3;
+  --color-error: #c62828;
+  --color-input-bg: #f4f3f8;
+  --color-input-line: #dad6e6;
 
   /* 2. 글꼴 (--font-black-han 은 layout.tsx 의 next/font 가 넣음) */
   --font-display: var(--font-black-han), "Pretendard Variable", sans-serif;
@@ -35,10 +38,10 @@
   --radius-card: 20px;
   --radius-pill: 999px;
   --radius-input: 12px;
-  --shadow-card: 0 6px 0 var(--color-surface-edge);
-  --shadow-button: 0 5px 0 var(--color-primary-deep);
-  --shadow-button-press: 0 1px 0 var(--color-primary-deep);
-  --ring-focus: 0 0 0 3px var(--color-accent);
+  --shadow-card: 0 6px 0 var(--color-surface-edge), 0 16px 28px rgba(30, 21, 48, 0.1);
+  --shadow-button: 0 5px 0 var(--color-accent-deep);
+  --shadow-button-press: 0 1px 0 var(--color-accent-deep);
+  --ring-focus: 0 0 0 3px rgba(209, 26, 135, 0.35);
 
   /* 5. 움직임 */
   --motion-fast: 120ms ease-out;
