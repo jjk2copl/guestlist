@@ -47,6 +47,18 @@ async function fetchPosts(): Promise<Post[] | null> {
   }
 }
 
+// 방금 보낸 것과 같은 글이 1분 안에 이미 저장돼 있는지
+// (8초에서 끊었는데 사실은 저장된 경우를 알아내려고 쓴다)
+function alreadySaved(rows: Post[] | null, name: string, message: string): boolean {
+  if (!rows) return false;
+  return rows.some(
+    (p) =>
+      p.name === name &&
+      p.message === message &&
+      Date.now() - new Date(p.created_at).getTime() < 60_000,
+  );
+}
+
 type ListStatus = "loading" | "ready" | "error";
 
 export default function Board() {
@@ -109,28 +121,44 @@ export default function Board() {
     setSaving(true);
     try {
       // 3-4 저장 실패 → 알림, 입력 내용은 그대로 둔다
+      let saved: Post | null = null;
       let failed = false;
       try {
-        const { error } = await supabase
+        const { data, error } = await supabase
           .from("posts")
           .insert({ name: cleanName, message: cleanMessage })
+          .select("id, name, message, created_at")
           // 인터넷이 느리거나 끊기면 버튼이 오래 잠기지 않도록 8초에서 끊는다
           .abortSignal(AbortSignal.timeout(SAVE_TIMEOUT_MS));
         if (error) {
           console.error("저장 실패:", error.message);
           failed = true;
+        } else {
+          saved = data?.[0] ?? null;
         }
       } catch (e) {
         console.error("저장 실패:", e);
         failed = true;
       }
+
+      const rows = await fetchPosts();
+      // 실패로 보였지만 사실은 저장됐다면(늦게 도착) 성공으로 친다 → 같은 글이 두 번 올라가는 것 막기
+      if (failed && alreadySaved(rows, cleanName, cleanMessage)) failed = false;
       if (failed) {
+        if (rows) applyRows(rows);
         setFormError("저장하지 못했어요. 다시 눌러 주세요");
         return;
       }
       setName("");
       setMessage("");
-      applyRows(await fetchPosts());
+      if (rows) {
+        applyRows(rows);
+      } else if (saved) {
+        // 저장은 됐는데 목록 다시 읽기만 실패 → 방금 글을 맨 위에 붙여서 보여 준다
+        const mine = saved;
+        setPosts((prev) => [mine, ...prev.filter((p) => p.id !== mine.id)].slice(0, 50));
+        setListStatus("ready");
+      }
     } finally {
       savingRef.current = false;
       setSaving(false);
@@ -185,7 +213,10 @@ export default function Board() {
       <section aria-label="남긴 한마디" className={styles.list}>
         <h2 className={styles.listTitle}>
           남긴 한마디
-          {listStatus === "ready" && <span className={styles.badge}>{posts.length}</span>}
+          {listStatus === "ready" && (
+            // 50개까지만 보여 주므로, 꽉 차면 "전체 개수"로 오해하지 않게 "최근 50"
+            <span className={styles.badge}>{posts.length >= 50 ? "최근 50" : posts.length}</span>
+          )}
         </h2>
         {listStatus === "loading" && (
           <p role="status" className={styles.notice}>불러오는 중…</p>

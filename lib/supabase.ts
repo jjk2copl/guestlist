@@ -15,7 +15,7 @@ export const supabase = createClient(url, key);
 
 // SPEC.md 2번 posts 표와 같은 모양
 export type Post = {
-  id: number;
+  id: string; // Supabase 표의 id 는 UUID(긴 무작위 문자열)
   name: string;
   message: string;
   created_at: string;
