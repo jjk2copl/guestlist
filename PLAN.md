@@ -25,7 +25,7 @@
 사용자가 할 일:
 1. Supabase 프로젝트 만들기
 2. `SPEC.md` 2번대로 `posts` 표와 RLS(읽기·쓰기만 허용) 만들기 — SQL 문은 Claude 가 알려 줌
-3. `.env.local` 에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` 넣기
+3. `.env.local` 에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 넣기
    (**열쇠 값은 대화창에 붙여 넣지 않는다**)
 
 끝난 기준: 사용자가 "준비됐어" 라고 알려 줌
