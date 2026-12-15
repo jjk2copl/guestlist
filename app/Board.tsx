@@ -15,29 +15,55 @@ const timeFormat = new Intl.DateTimeFormat("ko-KR", {
 // SPEC 2번 글자 수 규칙
 const NAME_MAX = 20;
 const MESSAGE_MAX = 200;
+const SAVE_TIMEOUT_MS = 8000;
 
 // GET 목록 (SPEC 3번 계약표): 최신순, 50개
+// 실패하면 null (인터넷 끊김처럼 예외가 나도 null)
 async function fetchPosts(): Promise<Post[] | null> {
-  const { data, error } = await supabase
-    .from("posts")
-    .select("id, name, message, created_at")
-    .order("created_at", { ascending: false })
-    .limit(50);
-  if (error) {
-    console.error("목록 불러오기 실패:", error.message);
+  try {
+    const { data, error } = await supabase
+      .from("posts")
+      .select("id, name, message, created_at")
+      .order("created_at", { ascending: false })
+      .limit(50);
+    if (error) {
+      console.error("목록 불러오기 실패:", error.message);
+      return null;
+    }
+    return data ?? [];
+  } catch (e) {
+    console.error("목록 불러오기 실패:", e);
     return null;
   }
-  return data ?? [];
 }
+
+type ListStatus = "loading" | "ready" | "error";
 
 export default function Board() {
   const [posts, setPosts] = useState<Post[]>([]);
+  const [listStatus, setListStatus] = useState<ListStatus>("loading");
+
+  // 목록 결과를 화면 상태로 (실패면 "불러오지 못했어요")
+  function applyRows(rows: Post[] | null) {
+    if (rows) {
+      setPosts(rows);
+      setListStatus("ready");
+    } else {
+      setListStatus("error");
+    }
+  }
 
   // 처음 열릴 때 한 번 불러오기
   useEffect(() => {
     let alive = true;
     fetchPosts().then((rows) => {
-      if (alive && rows) setPosts(rows);
+      if (!alive) return;
+      if (rows) {
+        setPosts(rows);
+        setListStatus("ready");
+      } else {
+        setListStatus("error");
+      }
     });
     return () => {
       alive = false;
@@ -72,17 +98,29 @@ export default function Board() {
     savingRef.current = true;
     setSaving(true);
     try {
-      const { error } = await supabase
-        .from("posts")
-        .insert({ name: cleanName, message: cleanMessage });
-      if (error) {
-        console.error("저장 실패:", error.message);
+      // 3-4 저장 실패 → 알림, 입력 내용은 그대로 둔다
+      let failed = false;
+      try {
+        const { error } = await supabase
+          .from("posts")
+          .insert({ name: cleanName, message: cleanMessage })
+          // 인터넷이 느리거나 끊기면 버튼이 오래 잠기지 않도록 8초에서 끊는다
+          .abortSignal(AbortSignal.timeout(SAVE_TIMEOUT_MS));
+        if (error) {
+          console.error("저장 실패:", error.message);
+          failed = true;
+        }
+      } catch (e) {
+        console.error("저장 실패:", e);
+        failed = true;
+      }
+      if (failed) {
+        setFormError("저장하지 못했어요. 다시 눌러 주세요");
         return;
       }
       setName("");
       setMessage("");
-      const rows = await fetchPosts();
-      if (rows) setPosts(rows);
+      applyRows(await fetchPosts());
     } finally {
       savingRef.current = false;
       setSaving(false);
@@ -136,8 +174,15 @@ export default function Board() {
 
       <section aria-label="남긴 한마디" className={styles.list}>
         <h2 className={styles.listTitle}>
-          남긴 한마디 <span className={styles.badge}>{posts.length}</span>
+          남긴 한마디
+          {listStatus === "ready" && <span className={styles.badge}>{posts.length}</span>}
         </h2>
+        {listStatus === "loading" && (
+          <p role="status" className={styles.notice}>불러오는 중…</p>
+        )}
+        {listStatus === "error" && (
+          <p role="alert" className={`${styles.notice} ${styles.noticeError}`}>불러오지 못했어요</p>
+        )}
         <ul className={styles.posts}>
           {posts.map((post) => (
             <li key={post.id} className={`${styles.card} ${styles.post}`}>
