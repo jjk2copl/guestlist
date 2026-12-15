@@ -17,6 +17,16 @@ const NAME_MAX = 20;
 const MESSAGE_MAX = 200;
 const SAVE_TIMEOUT_MS = 8000;
 
+// 빈 줄이 여러 개 이어지면 빈 줄 하나로 줄이고, 앞뒤 공백을 뺀다
+// (저장할 때 + 이미 저장된 글을 보여 줄 때 둘 다 쓴다)
+function tidyMessage(text: string): string {
+  return text
+    .replace(/\r\n?/g, "\n")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 // GET 목록 (SPEC 3번 계약표): 최신순, 50개
 // 실패하면 null (인터넷 끊김처럼 예외가 나도 null)
 async function fetchPosts(): Promise<Post[] | null> {
@@ -80,7 +90,7 @@ export default function Board() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const cleanName = name.trim();
-    const cleanMessage = message.trim();
+    const cleanMessage = tidyMessage(message);
     // 3-1 빈칸 막기: 앞뒤 공백을 빼고 검사
     if (!cleanName || !cleanMessage) {
       setFormError("이름과 한마디를 모두 써 주세요");
@@ -195,7 +205,7 @@ export default function Board() {
                   {timeFormat.format(new Date(post.created_at))}
                 </time>
               </div>
-              <p className={styles.message}>{post.message}</p>
+              <p className={styles.message}>{tidyMessage(post.message)}</p>
             </li>
           ))}
         </ul>
