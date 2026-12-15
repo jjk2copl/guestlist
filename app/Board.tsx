@@ -12,6 +12,10 @@ const timeFormat = new Intl.DateTimeFormat("ko-KR", {
   timeZone: "Asia/Seoul",
 });
 
+// SPEC 2번 글자 수 규칙
+const NAME_MAX = 20;
+const MESSAGE_MAX = 200;
+
 // GET 목록 (SPEC 3번 계약표): 최신순, 50개
 async function fetchPosts(): Promise<Post[] | null> {
   const { data, error } = await supabase
@@ -54,6 +58,11 @@ export default function Board() {
       setFormError("이름과 한마디를 모두 써 주세요");
       return;
     }
+    // 3-2 글자 수 막기: 입력칸 maxLength 를 우회해도 여기서 한 번 더 (DB check 가 마지막 문지기)
+    if (cleanName.length > NAME_MAX || cleanMessage.length > MESSAGE_MAX) {
+      setFormError(`이름은 ${NAME_MAX}자, 한마디는 ${MESSAGE_MAX}자까지 쓸 수 있어요`);
+      return;
+    }
     setFormError(null);
     const { error } = await supabase
       .from("posts")
@@ -76,7 +85,7 @@ export default function Board() {
           <input
             id="name"
             name="name"
-            maxLength={20}
+            maxLength={NAME_MAX}
             placeholder="예: 김하늘"
             className={styles.input}
             value={name}
@@ -89,12 +98,12 @@ export default function Board() {
         <div className={styles.field}>
           <div className={styles.labelRow}>
             <label htmlFor="message" className={styles.label}>한마디</label>
-            <span className={styles.count}>{message.length} / 200</span>
+            <span className={styles.count}>{message.length} / {MESSAGE_MAX}</span>
           </div>
           <textarea
             id="message"
             name="message"
-            maxLength={200}
+            maxLength={MESSAGE_MAX}
             rows={3}
             placeholder="우리 반에게 하고 싶은 말"
             className={`${styles.input} ${styles.textarea}`}
