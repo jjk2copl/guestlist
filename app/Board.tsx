@@ -183,6 +183,9 @@ export default function Board() {
         {listStatus === "error" && (
           <p role="alert" className={`${styles.notice} ${styles.noticeError}`}>불러오지 못했어요</p>
         )}
+        {listStatus === "ready" && posts.length === 0 && (
+          <p role="status" className={styles.notice}>첫 한마디를 남겨 보세요!</p>
+        )}
         <ul className={styles.posts}>
           {posts.map((post) => (
             <li key={post.id} className={`${styles.card} ${styles.post}`}>
