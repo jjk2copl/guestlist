@@ -42,13 +42,22 @@ export default function Board() {
 
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
+  const [formError, setFormError] = useState<string | null>(null);
 
   // POST 남기기 (SPEC 3번 계약표): 저장 → 입력칸 비우기 → 목록 다시 읽기
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const cleanName = name.trim();
+    const cleanMessage = message.trim();
+    // 3-1 빈칸 막기: 앞뒤 공백을 빼고 검사
+    if (!cleanName || !cleanMessage) {
+      setFormError("이름과 한마디를 모두 써 주세요");
+      return;
+    }
+    setFormError(null);
     const { error } = await supabase
       .from("posts")
-      .insert({ name: name.trim(), message: message.trim() });
+      .insert({ name: cleanName, message: cleanMessage });
     if (error) {
       console.error("저장 실패:", error.message);
       return;
@@ -71,7 +80,10 @@ export default function Board() {
             placeholder="예: 김하늘"
             className={styles.input}
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              setFormError(null);
+            }}
           />
         </div>
         <div className={styles.field}>
@@ -87,9 +99,15 @@ export default function Board() {
             placeholder="우리 반에게 하고 싶은 말"
             className={`${styles.input} ${styles.textarea}`}
             value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            onChange={(e) => {
+              setMessage(e.target.value);
+              setFormError(null);
+            }}
           />
         </div>
+        {formError && (
+          <p role="alert" className={styles.alert}>{formError}</p>
+        )}
         <button type="submit" className={styles.button}>남기기</button>
       </form>
 

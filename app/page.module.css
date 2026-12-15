@@ -147,6 +147,14 @@
   resize: vertical;
 }
 
+/* 알림 (빈칸 · 실패) */
+.alert {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-error);
+}
+
 .button {
   height: 56px;
   margin-bottom: 5px;
