@@ -7,18 +7,33 @@
   padding: 64px 20px 80px;
 }
 
-/* 색종이 점 (장식) */
-.confetti span {
+/* ── 장식 (DESIGN.md 6번): 별 · 리본 · 구슬. 화면 가장자리에만 ── */
+.decor > * {
   position: absolute;
-  border-radius: 50%;
 }
-.confetti span:nth-child(1) { top: 72px; left: 12%; width: 14px; height: 14px; background: var(--color-primary); }
-.confetti span:nth-child(2) { top: 180px; right: 14%; width: 18px; height: 18px; background: var(--color-accent); }
-.confetti span:nth-child(3) { top: 420px; left: 8%; width: 10px; height: 10px; background: var(--color-accent-2); }
-.confetti span:nth-child(4) { top: 640px; right: 9%; width: 12px; height: 12px; background: var(--color-primary); }
-.confetti span:nth-child(5) { top: 900px; left: 15%; width: 16px; height: 16px; background: var(--color-accent); }
-.confetti span:nth-child(6) { top: 60px; right: 26%; width: 22px; height: 8px; border-radius: 4px; background: var(--color-accent-2); transform: rotate(-24deg); }
-.confetti span:nth-child(7) { top: 300px; left: 20%; width: 20px; height: 8px; border-radius: 4px; background: var(--color-primary); transform: rotate(32deg); }
+.star { fill: var(--color-gold); stroke: var(--color-gold); stroke-width: 2.5; stroke-linejoin: round; }
+.ribbon { fill: none; stroke-width: 8; stroke-linecap: round; }
+
+.star1 { top: 70px; left: 9%; width: 34px; height: 34px; transform: rotate(-12deg); }
+.star2 { top: 380px; right: 7%; width: 28px; height: 28px; transform: rotate(14deg); }
+.star3 { top: 820px; left: 6%; width: 24px; height: 24px; }
+
+.ribbon1 { top: 150px; right: 10%; width: 84px; height: 48px; transform: rotate(-18deg); stroke: var(--color-lime); }
+.ribbon2 { top: 560px; left: 3%; width: 70px; height: 40px; transform: rotate(64deg); stroke: var(--color-accent); }
+.ribbon3 { top: 960px; right: 8%; width: 76px; height: 44px; transform: rotate(22deg); stroke: var(--color-gold); }
+
+.ball { border-radius: 50%; }
+.ball1 { top: 40px; right: 24%; width: 26px; height: 26px; background: radial-gradient(circle at 35% 30%, #fff 0 10%, #9a4fe0 28%, var(--color-primary-deep) 100%); }
+.ball2 { top: 260px; left: 5%; width: 18px; height: 18px; background: radial-gradient(circle at 35% 30%, #fff 0 10%, #e84ba6 30%, var(--color-accent-deep) 100%); }
+.ball3 { top: 700px; right: 5%; width: 20px; height: 20px; background: radial-gradient(circle at 35% 30%, #fff 0 10%, #9bdb5e 30%, #4f8f1e 100%); }
+.ball4 { top: 1080px; left: 10%; width: 22px; height: 22px; background: radial-gradient(circle at 35% 30%, #fff 0 10%, #ffd36b 30%, #d99a00 100%); }
+
+/* 좁은 화면엔 여백이 없어 장식이 글을 가린다 → 맨 위 구슬 하나만 남김 */
+@media (max-width: 720px) {
+  .decor > *:not(.ball1) {
+    display: none;
+  }
+}
 
 .main {
   position: relative;
@@ -38,16 +53,27 @@
 .titleRow {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-3);
 }
+
+/* 작은 마이크: 보라 머리 · 은색 띠 · 연두/자홍 손잡이 · 금색 끝 */
 .mic {
   flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--color-primary);
-  box-shadow: var(--shadow-button), inset -6px -6px 0 rgba(0, 0, 0, 0.12);
+  width: 44px;
+  height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: rotate(28deg);
 }
+.mic > span { display: block; }
+.micHead { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 8%, #9a4fe0 26%, var(--color-primary) 60%, var(--color-primary-deep) 100%); }
+.micBand { width: 26px; height: 6px; margin-top: -3px; border-radius: 3px; background: linear-gradient(180deg, #f2f3f5, var(--color-chrome) 60%, #a9aeb6); }
+.micGreen { width: 20px; height: 12px; background: var(--color-lime); }
+.micPink { width: 18px; height: 11px; background: var(--color-accent); }
+.micGreen2 { width: 15px; height: 6px; background: var(--color-lime); }
+.micTip { width: 12px; height: 8px; border-radius: 0 0 6px 6px; background: var(--color-gold); }
+
 .title {
   margin: 0;
   font-family: var(--font-display);
@@ -56,7 +82,7 @@
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
-.titleGold {
+.titleAccent {
   color: var(--color-primary);
 }
 .lead {
@@ -107,7 +133,7 @@
 }
 .input::placeholder {
   color: var(--color-text-soft);
-  opacity: 0.7;
+  opacity: 0.75;
 }
 .input:focus {
   outline: none;
@@ -126,8 +152,8 @@
   margin-bottom: 5px;
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-primary-ink);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-size: 1.125rem;
   font-weight: 800;
   cursor: pointer;
@@ -162,8 +188,8 @@
   height: 28px;
   padding: 0 var(--space-2);
   border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  color: var(--color-primary-ink);
+  background: var(--color-lime);
+  color: var(--color-text);
   font-size: 0.875rem;
   display: inline-flex;
   align-items: center;
@@ -192,7 +218,7 @@
 .name {
   font-size: var(--text-name);
   font-weight: 800;
-  color: var(--color-accent);
+  color: var(--color-primary);
 }
 .time {
   font-size: var(--text-small);
