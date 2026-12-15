@@ -40,17 +40,44 @@ export default function Board() {
     };
   }, []);
 
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+
+  // POST 남기기 (SPEC 3번 계약표): 저장 → 입력칸 비우기 → 목록 다시 읽기
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const { error } = await supabase
+      .from("posts")
+      .insert({ name: name.trim(), message: message.trim() });
+    if (error) {
+      console.error("저장 실패:", error.message);
+      return;
+    }
+    setName("");
+    setMessage("");
+    const rows = await fetchPosts();
+    if (rows) setPosts(rows);
+  }
+
   return (
     <>
-      <section aria-label="한마디 남기기" className={styles.card}>
+      <form aria-label="한마디 남기기" className={styles.card} onSubmit={handleSubmit}>
         <div className={styles.field}>
           <label htmlFor="name" className={styles.label}>이름</label>
-          <input id="name" name="name" maxLength={20} placeholder="예: 김하늘" className={styles.input} />
+          <input
+            id="name"
+            name="name"
+            maxLength={20}
+            placeholder="예: 김하늘"
+            className={styles.input}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
         </div>
         <div className={styles.field}>
           <div className={styles.labelRow}>
             <label htmlFor="message" className={styles.label}>한마디</label>
-            <span className={styles.count}>0 / 200</span>
+            <span className={styles.count}>{message.length} / 200</span>
           </div>
           <textarea
             id="message"
@@ -59,10 +86,12 @@ export default function Board() {
             rows={3}
             placeholder="우리 반에게 하고 싶은 말"
             className={`${styles.input} ${styles.textarea}`}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
           />
         </div>
-        <button type="button" className={styles.button}>남기기</button>
-      </section>
+        <button type="submit" className={styles.button}>남기기</button>
+      </form>
 
       <section aria-label="남긴 한마디" className={styles.list}>
         <h2 className={styles.listTitle}>
