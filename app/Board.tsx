@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase, type Post } from "@/lib/supabase";
 import styles from "./page.module.css";
 
@@ -47,6 +47,8 @@ export default function Board() {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
 
   // POST 남기기 (SPEC 3번 계약표): 저장 → 입력칸 비우기 → 목록 다시 읽기
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -64,17 +66,27 @@ export default function Board() {
       return;
     }
     setFormError(null);
-    const { error } = await supabase
-      .from("posts")
-      .insert({ name: cleanName, message: cleanMessage });
-    if (error) {
-      console.error("저장 실패:", error.message);
-      return;
+
+    // 3-3 저장 중 잠금: 화면이 다시 그려지기 전의 빠른 두 번째 클릭도 ref 로 막는다
+    if (savingRef.current) return;
+    savingRef.current = true;
+    setSaving(true);
+    try {
+      const { error } = await supabase
+        .from("posts")
+        .insert({ name: cleanName, message: cleanMessage });
+      if (error) {
+        console.error("저장 실패:", error.message);
+        return;
+      }
+      setName("");
+      setMessage("");
+      const rows = await fetchPosts();
+      if (rows) setPosts(rows);
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
-    setName("");
-    setMessage("");
-    const rows = await fetchPosts();
-    if (rows) setPosts(rows);
   }
 
   return (
@@ -117,7 +129,9 @@ export default function Board() {
         {formError && (
           <p role="alert" className={styles.alert}>{formError}</p>
         )}
-        <button type="submit" className={styles.button}>남기기</button>
+        <button type="submit" className={styles.button} disabled={saving} aria-busy={saving}>
+          {saving ? "남기는 중…" : "남기기"}
+        </button>
       </form>
 
       <section aria-label="남긴 한마디" className={styles.list}>

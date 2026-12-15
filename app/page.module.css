@@ -172,6 +172,12 @@
   transform: translateY(4px);
   box-shadow: var(--shadow-button-press);
 }
+.button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: translateY(4px);
+  box-shadow: var(--shadow-button-press);
+}
 .button:focus-visible {
   outline: none;
   box-shadow: var(--shadow-button), var(--ring-focus);
