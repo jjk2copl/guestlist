@@ -11,7 +11,7 @@ const blackHanSans = Black_Han_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "우리클라쓰",
+  title: "우리반클래스",
   description: "우리 반 모두의 한마디",
 };
 

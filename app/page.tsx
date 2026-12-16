@@ -39,7 +39,7 @@ export default function Home() {
               <span className={styles.micTip} />
             </span>
             <h1 className={styles.title}>
-              우리<span className={styles.titleAccent}>클라쓰</span>
+              우리반<span className={styles.titleAccent}>클래스</span>
             </h1>
           </div>
           <p className={styles.lead}>우리 반 모두의 한마디. 짧고 또렷하게 남겨 주세요.</p>

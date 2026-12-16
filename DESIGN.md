@@ -1,4 +1,4 @@
-# DESIGN.md — 우리클라쓰 디자인 토큰 (v2: 그림 그대로, 밝은 배경)
+# DESIGN.md — 우리반클래스 디자인 토큰 (v2: 그림 그대로, 밝은 배경)
 
 ## 느낌 잡기
 - 참고: Envato "New Year Party Microphone 3D Icon" (그림을 직접 보고 색을 뽑음)
@@ -46,7 +46,7 @@
 
 | 토큰 | 값 | 쓰는 곳 |
 |---|---|---|
-| `--font-display` | `"Black Han Sans", "Pretendard", sans-serif` | 제목 "우리클라쓰" |
+| `--font-display` | `"Black Han Sans", "Pretendard", sans-serif` | 제목 "우리반클래스" |
 | `--font-body` | `"Pretendard", system-ui, sans-serif` | 본문 · 입력칸 · 버튼 |
 | `--text-title` | `clamp(2.5rem, 8vw, 4rem)` | 제목 |
 | `--text-name` | `1.125rem` / 굵기 800 | 카드 이름 |

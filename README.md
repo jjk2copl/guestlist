@@ -1,4 +1,4 @@
-# 우리클라쓰
+# 우리반클래스
 
 반 전체가 이름과 한마디를 남기는 보드예요. Next.js + Supabase.
 무엇을 만드는지는 [SPEC.md](SPEC.md), 작업 규칙은 [CLAUDE.md](CLAUDE.md)를 보세요.
