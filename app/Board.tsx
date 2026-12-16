@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { supabase, type Post } from "@/lib/supabase";
+import { newestFirst } from "@/lib/newest-first";
 import styles from "./page.module.css";
 
 const timeFormat = new Intl.DateTimeFormat("ko-KR", {
@@ -40,7 +41,7 @@ async function fetchPosts(): Promise<Post[] | null> {
       console.error("목록 불러오기 실패:", error.message);
       return null;
     }
-    return data ?? [];
+    return newestFirst(data ?? []);
   } catch (e) {
     console.error("목록 불러오기 실패:", e);
     return null;
@@ -156,7 +157,7 @@ export default function Board() {
       } else if (saved) {
         // 저장은 됐는데 목록 다시 읽기만 실패 → 방금 글을 맨 위에 붙여서 보여 준다
         const mine = saved;
-        setPosts((prev) => [mine, ...prev.filter((p) => p.id !== mine.id)].slice(0, 50));
+        setPosts((prev) => newestFirst([mine, ...prev.filter((p) => p.id !== mine.id)]).slice(0, 50));
         setListStatus("ready");
       }
     } finally {
