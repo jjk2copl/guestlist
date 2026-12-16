@@ -1,0 +1,32 @@
+# GitHub 에 올릴 때마다 빌드와 테스트를 저절로 돌린다
+name: 빌드와 테스트
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: Node 준비
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: 재료 설치
+        run: npm ci
+
+      - name: 빌드
+        run: npm run build
+        env:
+          # 값은 여기 적지 않는다. GitHub 저장소 Settings › Secrets 에 넣은 것을 이름으로 꺼내 쓴다.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: 테스트 (목록이 최신순인지)
+        run: npm test
