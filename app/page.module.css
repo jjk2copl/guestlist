@@ -1,72 +1,68 @@
-/* 모든 값은 globals.css 의 토큰을 쓴다 */
+/* 롤링페이퍼 (DESIGN.md v3). 모든 값은 globals.css 의 토큰을 쓴다.
+   힘은 한 곳에만: 큰 제목 + 한 장의 종이. 나머지는 조용하게. */
 
-.stage {
-  position: relative;
-  overflow: hidden;
-  min-height: 100vh;
-  padding: 64px 20px 80px;
+/* ── 판: 휴대폰은 위에서 아래로, 넓은 화면은 [제목 | 쓰는 칸] 아래 [종이] ── */
+.main {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-5) 20px var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "form"
+    "paper";
+  gap: var(--space-5);
 }
-
-/* ── 장식 (DESIGN.md 6번): 별 · 리본 · 구슬. 화면 가장자리에만 ── */
-.decor > * {
-  position: absolute;
-}
-.star { fill: var(--color-gold); stroke: var(--color-gold); stroke-width: 2.5; stroke-linejoin: round; }
-.ribbon { fill: none; stroke-width: 8; stroke-linecap: round; }
-
-.star1 { top: 70px; left: 9%; width: 34px; height: 34px; transform: rotate(-12deg); }
-.star2 { top: 380px; right: 7%; width: 28px; height: 28px; transform: rotate(14deg); }
-.star3 { top: 820px; left: 6%; width: 24px; height: 24px; }
-
-.ribbon1 { top: 150px; right: 10%; width: 84px; height: 48px; transform: rotate(-18deg); stroke: var(--color-lime); }
-.ribbon2 { top: 560px; left: 3%; width: 70px; height: 40px; transform: rotate(64deg); stroke: var(--color-accent); }
-.ribbon3 { top: 960px; right: 8%; width: 76px; height: 44px; transform: rotate(22deg); stroke: var(--color-gold); }
-
-.ball { border-radius: 50%; }
-.ball1 { top: 40px; right: 24%; width: 26px; height: 26px; background: radial-gradient(circle at 35% 30%, #fff 0 10%, #9a4fe0 28%, var(--color-primary-deep) 100%); }
-.ball2 { top: 260px; left: 5%; width: 18px; height: 18px; background: radial-gradient(circle at 35% 30%, #fff 0 10%, #e84ba6 30%, var(--color-accent-deep) 100%); }
-.ball3 { top: 700px; right: 5%; width: 20px; height: 20px; background: radial-gradient(circle at 35% 30%, #fff 0 10%, #9bdb5e 30%, #4f8f1e 100%); }
-.ball4 { top: 1080px; left: 10%; width: 22px; height: 22px; background: radial-gradient(circle at 35% 30%, #fff 0 10%, #ffd36b 30%, #d99a00 100%); }
-
-/* 좁은 화면엔 여백이 없어 장식이 글을 가린다 → 맨 위 구슬 하나만 남김 */
-@media (max-width: 720px) {
-  .decor > *:not(.ball1) {
-    display: none;
+@media (min-width: 880px) {
+  .main {
+    padding-top: var(--space-6);
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-areas:
+      "head form"
+      "paper paper";
+    column-gap: var(--space-6);
+    align-items: end;
   }
 }
 
-.main {
-  position: relative;
-  max-width: var(--page-max);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-/* 머리 */
+/* ── 머리: 아주 큰 제목 두 줄 ── */
 .header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  grid-area: head;
+  position: relative;
 }
-.titleRow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--color-primary-deep);
+}
+.title > span {
+  display: block;
+}
+.lead {
+  margin: var(--space-3) 0 0;
+  max-width: 28em;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-text-soft);
 }
 
-/* 작은 마이크: 보라 머리 · 은색 띠 · 연두/자홍 손잡이 · 금색 끝 */
+/* 작은 마이크: "우리반" 끝에 비스듬히 */
 .mic {
-  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   width: 44px;
   height: 72px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  margin-left: 0.08em;
+  vertical-align: top;
   transform: rotate(28deg);
 }
-.mic > span { display: block; }
+.mic > span { flex: none; }
 .micHead { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 8%, #9a4fe0 26%, var(--color-primary) 60%, var(--color-primary-deep) 100%); }
 .micBand { width: 26px; height: 6px; margin-top: -3px; border-radius: 3px; background: linear-gradient(180deg, #f2f3f5, var(--color-chrome) 60%, #a9aeb6); }
 .micGreen { width: 20px; height: 12px; background: var(--color-lime); }
@@ -74,39 +70,17 @@
 .micGreen2 { width: 15px; height: 6px; background: var(--color-lime); }
 .micTip { width: 12px; height: 8px; border-radius: 0 0 6px 6px; background: var(--color-gold); }
 
-.title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--text-title);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-}
-.titleAccent {
-  color: var(--color-primary);
-}
-.lead {
-  margin: 0;
-  font-size: 1.0625rem;
-  color: var(--color-text-soft);
-}
-
-/* 카드 (쓰기 칸 · 글) */
-.card {
-  background: var(--color-surface);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  padding: var(--space-4);
+/* ── 쓰는 칸: 테두리 없이, 바탕 위에 바로 ── */
+.form {
+  grid-area: form;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
 }
-
-/* 쓰기 칸 */
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 6px;
 }
 .labelRow {
   display: flex;
@@ -120,13 +94,14 @@
 .count {
   font-size: var(--text-small);
   color: var(--color-text-soft);
+  font-variant-numeric: tabular-nums;
 }
 .input {
   width: 100%;
   height: 48px;
-  padding: 0 var(--space-3);
+  padding: 0 14px;
   border-radius: var(--radius-input);
-  border: 2px solid var(--color-input-line);
+  border: 2px solid var(--color-line);
   background: var(--color-input-bg);
   color: var(--color-text);
   font-size: var(--text-body);
@@ -142,7 +117,7 @@
 }
 .textarea {
   height: auto;
-  padding: 12px var(--space-3);
+  padding: 12px 14px;
   line-height: 1.6;
   resize: vertical;
 }
@@ -156,26 +131,26 @@
 }
 
 .button {
-  height: 56px;
-  margin-bottom: 5px;
+  height: 52px;
+  margin-bottom: 4px;
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--color-accent);
   color: var(--color-on-accent);
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 800;
   cursor: pointer;
   box-shadow: var(--shadow-button);
   transition: transform var(--motion-fast), box-shadow var(--motion-fast);
 }
 .button:active {
-  transform: translateY(4px);
+  transform: translateY(3px);
   box-shadow: var(--shadow-button-press);
 }
 .button:disabled {
   cursor: wait;
   opacity: 0.7;
-  transform: translateY(4px);
+  transform: translateY(3px);
   box-shadow: var(--shadow-button-press);
 }
 .button:focus-visible {
@@ -183,76 +158,86 @@
   box-shadow: var(--shadow-button), var(--ring-focus);
 }
 
-/* 목록 */
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+/* ── 종이: 한 장의 롤링페이퍼 ── */
+.paper {
+  grid-area: paper;
+  background: var(--color-paper);
+  border-radius: var(--radius-paper);
+  box-shadow: var(--shadow-paper);
+  padding: var(--space-4) 20px var(--space-5);
+}
+@media (min-width: 880px) {
+  .paper {
+    padding: var(--space-5) var(--space-6) var(--space-6);
+  }
 }
 .listTitle {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 800;
+  margin: 0 0 var(--space-4);
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
+  font-size: 1.125rem;
+  font-weight: 800;
 }
 .badge {
-  min-width: 28px;
-  height: 28px;
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-lime);
-  color: var(--color-text);
-  font-size: 0.875rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  font-variant-numeric: tabular-nums;
 }
-/* 목록 자리 안내 (불러오는 중 · 실패 · 빈 목록) */
+
+/* 종이 위 안내 (불러오는 중 · 실패 · 빈 종이) */
 .notice {
   margin: 0;
-  padding: var(--space-4);
-  border-radius: var(--radius-card);
-  border: 2px dashed var(--color-surface-edge);
+  padding: var(--space-5) 0;
   text-align: center;
   font-weight: 700;
   color: var(--color-text-soft);
 }
 .noticeError {
-  border-color: var(--color-error);
-  background: var(--color-surface);
   color: var(--color-error);
 }
 
+/* 메모: 상자 없이 종이에 바로 쓴 글. 친구마다 펜 색, 살짝씩 기울기 */
 .posts {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
 }
-.post {
-  padding: 20px var(--space-4);
-  gap: var(--space-2);
-  animation: pop var(--motion-pop) both;
+@media (min-width: 720px) {
+  .posts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    align-items: start;
+  }
 }
-.postHead {
+.note {
+  --pen: var(--pen-violet);
+  color: var(--pen);
+  transform: rotate(var(--tilt, 0deg));
+}
+.violet { --pen: var(--pen-violet); }
+.magenta { --pen: var(--pen-magenta); }
+.green { --pen: var(--pen-green); }
+.blue { --pen: var(--pen-blue); }
+
+.noteHead {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 4px 10px;
+  margin-bottom: 6px;
 }
 .name {
-  /* 띄어쓰기 없는 긴 이름도 카드 안에서 줄바꿈 */
+  /* 띄어쓰기 없는 긴 이름도 줄바꿈 */
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
   font-size: var(--text-name);
   font-weight: 800;
-  color: var(--color-primary);
 }
 .time {
   font-size: var(--text-small);
@@ -260,13 +245,19 @@
 }
 .message {
   margin: 0;
-  line-height: 1.6;
+  max-width: 34em;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   white-space: pre-line;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
+/* 방금 남긴 메모 하나만 "톡" */
+.fresh {
+  animation: pop var(--motion-pop) both;
+}
 @keyframes pop {
-  from { transform: scale(0.96); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from { transform: rotate(var(--tilt, 0deg)) scale(0.9); opacity: 0; }
+  to { transform: rotate(var(--tilt, 0deg)) scale(1); opacity: 1; }
 }

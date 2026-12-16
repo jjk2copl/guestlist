@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { supabase, type Post } from "@/lib/supabase";
 import { newestFirst } from "@/lib/newest-first";
+import { penFor, tiltFor } from "@/lib/pen";
 import styles from "./page.module.css";
 
 const timeFormat = new Intl.DateTimeFormat("ko-KR", {
@@ -65,6 +66,8 @@ type ListStatus = "loading" | "ready" | "error";
 export default function Board() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [listStatus, setListStatus] = useState<ListStatus>("loading");
+  // 방금 남긴 글 하나만 종이 위에 "톡" 나타나게 (DESIGN.md v3 움직임)
+  const [freshId, setFreshId] = useState<string | null>(null);
 
   // 목록 결과를 화면 상태로 (실패면 "불러오지 못했어요")
   function applyRows(rows: Post[] | null) {
@@ -152,6 +155,7 @@ export default function Board() {
       }
       setName("");
       setMessage("");
+      if (saved) setFreshId(saved.id);
       if (rows) {
         applyRows(rows);
       } else if (saved) {
@@ -168,7 +172,7 @@ export default function Board() {
 
   return (
     <>
-      <form aria-label="한마디 남기기" className={styles.card} onSubmit={handleSubmit}>
+      <form aria-label="한마디 남기기" className={styles.form} onSubmit={handleSubmit}>
         <div className={styles.field}>
           <label htmlFor="name" className={styles.label}>이름</label>
           <input
@@ -211,12 +215,12 @@ export default function Board() {
         </button>
       </form>
 
-      <section aria-label="남긴 한마디" className={styles.list}>
+      <section aria-label="남긴 한마디" className={styles.paper}>
         <h2 className={styles.listTitle}>
           남긴 한마디
           {listStatus === "ready" && (
             // 50개까지만 보여 주므로, 꽉 차면 "전체 개수"로 오해하지 않게 "최근 50"
-            <span className={styles.badge}>{posts.length >= 50 ? "최근 50" : posts.length}</span>
+            <span className={styles.badge}>{posts.length >= 50 ? "최근 50개" : `${posts.length}개`}</span>
           )}
         </h2>
         {listStatus === "loading" && (
@@ -230,8 +234,12 @@ export default function Board() {
         )}
         <ul className={styles.posts}>
           {posts.map((post) => (
-            <li key={post.id} className={`${styles.card} ${styles.post}`}>
-              <div className={styles.postHead}>
+            <li
+              key={post.id}
+              className={`${styles.note} ${styles[penFor(post.name)]} ${post.id === freshId ? styles.fresh : ""}`}
+              style={{ "--tilt": `${tiltFor(post.id)}deg` } as React.CSSProperties}
+            >
+              <div className={styles.noteHead}>
                 <strong className={styles.name}>{post.name}</strong>
                 <time dateTime={post.created_at} className={styles.time}>
                   {timeFormat.format(new Date(post.created_at))}
