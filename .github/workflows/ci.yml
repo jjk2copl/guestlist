@@ -24,9 +24,10 @@ jobs:
       - name: 빌드
         run: npm run build
         env:
-          # 값은 여기 적지 않는다. GitHub 저장소 Settings › Secrets 에 넣은 것을 이름으로 꺼내 쓴다.
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          # 진짜 열쇠가 아니라 일부러 넣은 가짜 값. 빌드는 Supabase 에 접속하지 않고, 열쇠가 "있는지"만 본다.
+          # 진짜 값은 .env.local(내 컴퓨터)과 Vercel 에만 있다.
+          NEXT_PUBLIC_SUPABASE_URL: https://ci-placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-placeholder
 
       - name: 테스트 (목록이 최신순인지)
         run: npm test
